@@ -1,0 +1,62 @@
+
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>Sonaria Battle Simulator V2</title>
+<style>
+body{font-family:Arial;background:#fff;max-width:1100px;margin:20px auto}
+h1{text-align:center}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border:2px solid #bbb;border-radius:10px;padding:15px}
+label{display:block;margin-top:6px}
+select,input{width:100%;padding:6px}
+.traits{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.result{margin-top:20px;border:2px solid #4caf50;padding:12px;border-radius:8px;background:#f8fff8}
+button{padding:10px 20px;font-size:16px}
+</style></head><body>
+<h1>Sonaria Battle Simulator V2</h1>
+<div class="wrap">
+<div class="card">
+<h2>🦖 내 크리처</h2>
+<label>크리처<select><option>Thryxx</option></select></label>
+<label>HP<input id=hp value=4700></label>
+<label>공격<input id=atk value=250></label>
+<label>무게<input id=wt value=5300></label>
+<label>물기 쿨<input id=cd value=0.9></label>
+<div class=traits><b>레드 특성</b></div>
+<label><input type=checkbox id=atkT onchange=calc()> 공격(+5%)</label>
+<label><input type=checkbox id=wtT onchange=calc()> 무게(+5%)</label>
+<label><input type=checkbox id=spdT onchange=calc()> 공속(-10%)</label>
+<label>우상화(공격)
+<select id=atkI onchange=calc()><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+<label>우상화(무게)
+<select id=wtI onchange=calc()><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>우상화(공속)
+<select id=spdI onchange=calc()><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="card">
+<h2>📊 실시간 계산</h2>
+<div id=out></div>
+<div class=result>
+<b>예상 추천</b><br>
+현재는 프로토타입입니다.<br>
+실제 전투 시뮬레이션은 V3에서 추가 예정.
+</div>
+</div>
+</div>
+<script>
+function calc(){
+ let atk=+document.getElementById("atk").value;
+ let wt=+document.getElementById("wt").value;
+ let cd=+document.getElementById("cd").value;
+ let atkB=(document.getElementById("atkT").checked?5:0)+2*+atkI.value;
+ let wtB=(document.getElementById("wtT").checked?5:0)+2*+wtI.value;
+ let spB=(document.getElementById("spdT").checked?10:0)+1*+spdI.value;
+ let fatk=atk*(1+atkB/100);
+ let fwt=wt*(1+wtB/100);
+ let fcd=cd*(1-spB/100);
+ out.innerHTML=`<h3>최종 스탯</h3>
+ 공격력 : ${fatk.toFixed(1)} (+${atkB}%)<br>
+ 무게 : ${fwt.toFixed(1)} (+${wtB}%)<br>
+ 물기 쿨 : ${fcd.toFixed(3)}초 (-${spB}%)`;
+}
+calc();
+</script></body></html>
